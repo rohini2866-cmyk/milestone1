@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Finance | Income & Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <div>
+                <h1>My Finance ✨</h1>
+                <p>Track your money, manage your future.</p>
+            </div>
+            <div class="header-icon">💜</div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome Back!</h2>
+            <p>Here's your financial overview today.</p>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="summary">
+
+            <div class="card income-card">
+                <div class="card-icon">💰</div>
+                <h3>Total Income</h3>
+                <p id="income">₹0.00</p>
+            </div>
+
+            <div class="card expense-card">
+                <div class="card-icon">💸</div>
+                <h3>Total Expenses</h3>
+                <p id="expense">₹0.00</p>
+            </div>
+
+            <div class="card balance-card">
+                <div class="card-icon">💎</div>
+                <h3>Available Balance</h3>
+                <p id="balance">₹0.00</p>
+            </div>
+
+        </section>
+
+        <!-- TRANSACTION FORM -->
+
+        <section class="form-section">
+
+            <h2>✦ Add New Transaction</h2>
+            <p class="section-subtitle">
+                Enter your income or expense details below.
+            </p>
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Enter description"
+                        required
+                        maxlength="60"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input
+                        type="text"
+                        id="category"
+                        placeholder="Eg: Food, Travel, Salary"
+                        maxlength="40"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-actions full-width">
+                    <button type="submit" id="submit-btn">
+                        + Add Transaction
+                    </button>
+
+                    <button type="button" id="cancel-btn" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+
+                <p id="form-message"
+                   class="form-message full-width"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- TRANSACTION HISTORY -->
+
+        <section class="transactions">
+
+            <div class="history-heading">
+                <div>
+                    <h2>✦ Transaction History</h2>
+                    <p class="section-subtitle">
+                        Your recent financial activities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="filter-box">
+                <label for="filter">Filter:</label>
+
+                <select id="filter">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income Only</option>
+                    <option value="expense">Expenses Only</option>
+                </select>
+            </div>
+
+            <ul id="transaction-list"></ul>
+
+        </section>
+
+        <footer>
+            <p>Made with 💜 | My Finance Tracker © 2026</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
